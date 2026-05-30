@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MessMate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f7f8f5;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #198c35;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .logo h2 {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #198c35;
+        }
+
+        .logo small {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #198c35;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            border: 2px solid #198c35;
+            background: white;
+            color: #198c35;
+        }
+
+        .register-btn {
+            background: #198c35;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            width: 100%;
+            min-height: 90vh;
+            padding: 60px 6%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dff2e4;
+            color: #198c35;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(38px, 7vw, 78px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .green {
+            color: #198c35;
+        }
+
+        .hero-left p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #dff2e4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            color: #198c35;
+            flex-shrink: 0;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .whatsapp-btn,
+        .menu-btn {
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .whatsapp-btn {
+            background: #198c35;
+            color: white;
+        }
+
+        .menu-btn {
+            background: white;
+            color: #198c35;
+            border: 2px solid #198c35;
+        }
+
+        .bottom-text {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ================= HERO RIGHT ================= */
+
+        .hero-right {
+            position: relative;
+        }
+
+        .hero-right img {
+            border-radius: 25px;
+            object-fit: cover;
+            height: 100%;
+        }
+
+        .whatsapp-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 320px;
+        }
+
+        .whatsapp-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #dff2e4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #198c35;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-card h3 {
+            color: #198c35;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .whatsapp-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(30px, 5vw, 50px);
+            margin: 50px 0;
+            padding: 0 20px;
+        }
+
+        /* ================= CARDS ================= */
+
+        .cards {
+            width: 100%;
+            padding: 0 6% 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #e6f6ea;
+            margin: auto auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #198c35;
+            font-size: 35px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* ================= TABLET ================= */
+
+        @media(max-width:992px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left {
+                text-align: center;
+            }
+
+            .hero-left p {
+                margin: auto auto 35px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .bottom-text {
+                text-align: center;
+            }
+
+            .whatsapp-card {
+                position: static;
+                margin-top: 20px;
+                max-width: 100%;
+            }
+
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:768px) {
+
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-btns {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 40px 5%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .whatsapp-btn,
+            .menu-btn {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media(max-width:480px) {
+
+            .logo h2 {
+                font-size: 24px;
+            }
+
+            .hero-left h1 {
+                line-height: 1.2;
+            }
+
+            .feature-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .whatsapp-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-circle">
+                🍽
+            </div>
+
+            <div>
+                <h2><span>Hostel</span>Mess</h2>
+                <small>Smart Mess Management System</small>
+            </div>
+
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-btns">
+            <button class="btn login-btn">Login</button>
+            <button class="btn register-btn">Register</button>
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="tag">
+                • Hassle-Free Mess Management •
+            </div>
+
+            <h1>
+                Smart Mess <br>
+                <span class="green">Management System</span>
+            </h1>
+
+            <p>
+                A smart solution for hostel mess management.
+                Easily manage meals, students, and bills.
+                Save time with automated monthly calculations.
+                Stay connected with instant WhatsApp updates.
+                Simple, fast, and reliable for every hostel.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-box">
+                    <div class="feature-icon">👨‍🎓</div>
+                    <span>Student Management</span>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">🍛</div>
+                    <span>Meal Tracking</span>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">₹</div>
+                    <span>Auto Billing</span>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">💬</div>
+                    <span>WhatsApp Support</span>
+                </div>
+
+            </div>
+
+            <div class="hero-buttons">
+
+                <button class="whatsapp-btn">
+                    Chat on WhatsApp
+                </button>
+
+                <button class="menu-btn">
+                    Today's Menu
+                </button>
+
+            </div>
+
+            <div class="bottom-text">
+                ✔ Secure &nbsp;&nbsp;
+                ✔ Reliable &nbsp;&nbsp;
+                ✔ 24/7 Support
+            </div>
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+
+        <div class="hero-right">
+
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=1200&auto=format&fit=crop"
+                alt="Food">
+
+            <div class="whatsapp-card">
+
+                <div class="whatsapp-icon">
+                    💬
+                </div>
+
+                <div>
+                    <h3>WhatsApp Integration</h3>
+                    <p>
+                        Send START or STOP directly on WhatsApp
+                        to manage your meals instantly.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <h2 class="section-title">
+        Why Choose MessMate?
+    </h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-icon">👨‍🎓</div>
+            <h3>Student Friendly</h3>
+            <p>Easy dashboard and quick communication.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>WhatsApp Powered</h3>
+            <p>Control meals directly from WhatsApp.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📅</div>
+            <h3>Monthly Reports</h3>
+            <p>Automatic monthly bill generation.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">₹</div>
+            <h3>Transparent Billing</h3>
+            <p>No hidden charges or confusion.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔔</div>
+            <h3>Instant Alerts</h3>
+            <p>Receive important updates instantly.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡</div>
+            <h3>Secure System</h3>
+            <p>Your data stays protected and safe.</p>
+        </div>
+
+    </section>
+
+</body>
+
+</html>
